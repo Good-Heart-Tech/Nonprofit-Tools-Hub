@@ -108,10 +108,17 @@ document.addEventListener('DOMContentLoaded', function() {
         showWelcome();
     };
 
+    const updateSidebarToggle = () => {
+        const collapsed = sidebar.classList.contains('collapsed');
+        toggleButton.setAttribute('aria-expanded', String(!collapsed));
+        toggleButton.setAttribute('aria-label', collapsed ? 'Expand the tools sidebar' : 'Collapse the tools sidebar');
+    };
+
     // Handle sidebar toggle for desktop
     const handleSidebarToggle = () => {
         sidebar.classList.toggle('collapsed');
         localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));
+        updateSidebarToggle();
         updateTooltipPosition();
     };
 
@@ -121,23 +128,25 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Toggle mobile menu
     const toggleMobileMenu = () => {
-        const isOpen = sidebar.classList.contains('mobile-sidebar-visible');
-        sidebar.classList.toggle('mobile-sidebar-visible');
-        mobileMenuButton.classList.toggle('active');
-        mobileMenuButton.setAttribute('aria-expanded', String(!isOpen));
-
-        // CSS swaps the menu and close icons based on the .active class
-        mobileMenuButton.setAttribute('aria-label',
-            sidebar.classList.contains('mobile-sidebar-visible') ? 'Close navigation menu' : 'Open navigation menu');
+        if (sidebar.classList.contains('mobile-sidebar-visible')) {
+            closeMobileMenu(true);
+            return;
+        }
+        sidebar.classList.add('mobile-sidebar-visible');
+        mobileMenuButton.classList.add('active');
+        mobileMenuButton.setAttribute('aria-expanded', 'true');
+        mobileMenuButton.setAttribute('aria-label', 'Close navigation menu');
+        homeLink.focus();
     };
 
     // Close the mobile menu
-    const closeMobileMenu = () => {
+    const closeMobileMenu = (returnFocus = false) => {
         if (!sidebar.classList.contains('mobile-sidebar-visible')) return;
         sidebar.classList.remove('mobile-sidebar-visible');
         mobileMenuButton.classList.remove('active');
         mobileMenuButton.setAttribute('aria-expanded', 'false');
         mobileMenuButton.setAttribute('aria-label', 'Open navigation menu');
+        if (returnFocus) mobileMenuButton.focus();
     };
 
     // ==============================
@@ -150,6 +159,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Set initial states
+    updateSidebarToggle();
     updateTooltipPosition();
     updateScrollIndicator();
 
@@ -159,12 +169,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Event Listeners for desktop
     toggleButton.addEventListener('click', handleSidebarToggle);
-    toggleButton.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            handleSidebarToggle();
-        }
-    });
     sidebar.addEventListener('scroll', updateScrollIndicator);
     window.addEventListener('resize', updateScrollIndicator);
 
@@ -188,12 +192,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Mobile menu button handling
     mobileMenuButton.addEventListener('click', toggleMobileMenu);
-    mobileMenuButton.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggleMobileMenu();
-        }
-    });
 
     // Close mobile menu when clicking outside
     document.addEventListener('click', function(e) {
@@ -208,7 +206,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Close mobile menu on Escape
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && sidebar.classList.contains('mobile-sidebar-visible')) {
-            closeMobileMenu();
+            closeMobileMenu(true);
         }
     });
 });

@@ -4,7 +4,7 @@
 ## Hub
 - URL: https://nonprofittools.org/
 - Operator: Good Heart Tech - https://goodhearttech.org/
-- Free MSP program: https://goodhearttech.org/for-nonprofits.html
+- Free MSP program: https://goodhearttech.org/for-nonprofits
 
 ## Tools (document & media)
 - Media Converter: https://convert.nonprofittools.org/
@@ -30,7 +30,7 @@
 - Nonprofit Tech Navigator: https://learn.goodhearttech.org/
 - Nonprofit Monitor: https://nonprofitmonitor.org/
 - Free M365 audit: https://m365audit.org/
-- Contact (MSP partnership): https://goodhearttech.org/contact.html
+- Contact (MSP partnership): https://goodhearttech.org/contact
 
 ## Source
 - GitHub: https://github.com/Good-Heart-Tech/Nonprofit-Tools-Hub

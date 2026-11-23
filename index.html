@@ -85,6 +85,18 @@
             outline-offset: 2px;
         }
 
+        .skip-link {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 100000;
+            transform: translateY(-200%);
+            padding: 0.5rem 1rem;
+            background: var(--ght-palette-white);
+        }
+
+        .skip-link:focus { transform: translateY(0); }
+
         /* Icons (inline SVG sprite, no external icon font) */
         .icon {
             width: 1.25rem;
@@ -598,12 +610,16 @@
                 width: 100%;
                 height: 100vh;
                 transform: translateX(-100%);
+                visibility: hidden;
                 transition: transform 0.3s ease;
                 z-index: 99998;
                 padding-top: 4rem;
             }
 
-            .sidebar.mobile-sidebar-visible { transform: translateX(0); }
+            .sidebar.mobile-sidebar-visible {
+                transform: translateX(0);
+                visibility: visible;
+            }
 
             .sidebar::after { width: 100%; }
 
@@ -686,6 +702,7 @@
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- Icon sprite: simple stroke icons, referenced with <use href="#i-name"> -->
     <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
         <symbol id="i-convert" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
@@ -713,12 +730,12 @@
         <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></symbol>
     </svg>
 
-    <div class="sidebar">
+    <div class="sidebar" id="tool-navigation">
         <div class="sidebar-header">
             <a href="https://goodhearttech.org" target="_blank" rel="noopener" class="logo-link">
                 <img src="assets/goodhearttech-logo.png" alt="Good Heart Tech" width="280" height="40">
             </a>
-            <h1><a href="#" class="home-link">Nonprofit Web Tools</a></h1>
+            <h1><a href="/" class="home-link">Nonprofit Web Tools</a></h1>
         </div>
         <nav aria-label="Tools">
             <div class="nav-category">Document & Media Tools</div>
@@ -812,14 +829,14 @@
             </div>
         </div>
     </div>
-    <main class="main-content">
-        <div class="toggle-sidebar" role="button" tabindex="0" aria-label="Toggle sidebar">
+    <main class="main-content" id="main-content" tabindex="-1">
+        <button class="toggle-sidebar" type="button" aria-label="Collapse the tools sidebar" aria-expanded="true" aria-controls="tool-navigation">
             <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
-        </div>
-        <div class="mobile-menu-button" role="button" tabindex="0" aria-label="Open navigation menu" aria-expanded="false">
+        </button>
+        <button class="mobile-menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="tool-navigation">
             <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
             <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
-        </div>
+        </button>
         <div class="welcome-screen" id="welcome-screen">
             <div class="try-tools-prompt">
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
@@ -845,7 +862,7 @@
                     <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
                     Donate
                 </a>
-                <p><a href="https://goodhearttech.org" target="_blank" rel="noopener">Good Heart Tech</a> is a 501(c)(3) nonprofit that provides <a href="https://goodhearttech.org/for-nonprofits.html" target="_blank" rel="noopener">free managed IT (MSP) services</a> to qualifying nonprofit partners and builds free tools like this hub.</p>
+                <p><a href="https://goodhearttech.org" target="_blank" rel="noopener">Good Heart Tech</a> is a 501(c)(3) nonprofit that provides <a href="https://goodhearttech.org/for-nonprofits" target="_blank" rel="noopener">free managed IT (MSP) services</a> to qualifying nonprofit partners and builds free tools like this hub.</p>
             </div>
 
             <div class="github-link">
