@@ -26,6 +26,9 @@
 - Password Generator: https://password.nonprofittools.org/
 - Policy Generator: https://policy.nonprofittools.org/
 
+## Informational resources
+- PC Finder (which computer to buy): https://pcfinder.nonprofittools.org/
+
 ## Related Good Heart Tech resources
 - Nonprofit Tech Navigator: https://learn.goodhearttech.org/
 - Nonprofit Monitor: https://nonprofitmonitor.org/
