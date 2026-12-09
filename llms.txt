@@ -17,7 +17,7 @@
 
 ## Tools (performance & analysis)
 - Internet Speed Test: https://speed.goodheart.tech/
-- Website Check: https://webcheck.goodheart.tech/
+- Website Check: https://webcheck.nonprofittools.org/
 - Broken Link Checker: https://links.nonprofittools.org/
 - Domain Analyzer: https://dnschecking.org/
 
