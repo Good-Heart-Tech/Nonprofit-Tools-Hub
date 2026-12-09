@@ -24,8 +24,19 @@ document.addEventListener('DOMContentLoaded', function() {
             url.searchParams.set('tool', slug);
         } else {
             url.searchParams.delete('tool');
+            url.searchParams.delete('domain');
         }
         window.history.pushState({ tool: slug }, '', url.toString());
+    };
+
+    // Pass ?domain= from the Hub address on to the tool (for example ?tool=dns&domain=example.org).
+    // Only a plain domain name is forwarded.
+    const toolUrl = (base) => {
+        const domain = new URLSearchParams(window.location.search).get('domain');
+        if (!domain || !/^[a-z0-9.-]{1,253}$/i.test(domain)) return base;
+        const url = new URL(base);
+        url.searchParams.set('domain', domain);
+        return url.toString();
     };
 
     const showToolBySlug = (slug) => {
@@ -43,7 +54,7 @@ document.addEventListener('DOMContentLoaded', function() {
         contentFrame.style.display = 'block';
         contentFrame.setAttribute('allow', 'clipboard-read; clipboard-write');
         contentFrame.setAttribute('sandbox', 'allow-same-origin allow-scripts allow-popups allow-forms allow-downloads allow-modals allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation');
-        contentFrame.src = navItem.getAttribute('data-url');
+        contentFrame.src = toolUrl(navItem.getAttribute('data-url'));
         return true;
     };
 
