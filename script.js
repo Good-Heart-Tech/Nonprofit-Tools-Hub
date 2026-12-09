@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', function() {
         welcomeScreen.style.display = 'none';
         contentFrame.style.display = 'block';
         contentFrame.setAttribute('allow', 'clipboard-read; clipboard-write');
-        contentFrame.setAttribute('sandbox', 'allow-same-origin allow-scripts allow-popups allow-forms allow-downloads allow-modals allow-popups-to-escape-sandbox');
+        contentFrame.setAttribute('sandbox', 'allow-same-origin allow-scripts allow-popups allow-forms allow-downloads allow-modals allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation');
         contentFrame.src = navItem.getAttribute('data-url');
         return true;
     };
