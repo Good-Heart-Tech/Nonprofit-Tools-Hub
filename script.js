@@ -39,6 +39,19 @@ document.addEventListener('DOMContentLoaded', function() {
         return url.toString();
     };
 
+    // A tool in the frame can report the domain someone just entered, so the Hub address
+    // shows ?domain= and can be shared. Only the tool currently shown is trusted.
+    window.addEventListener('message', (event) => {
+        const data = event.data;
+        if (!data || data.type !== 'nonprofit-tools:domain') return;
+        const active = document.querySelector('.nav-item.active');
+        if (!active || new URL(active.getAttribute('data-url')).origin !== event.origin) return;
+        if (typeof data.domain !== 'string' || !/^[a-z0-9.-]{1,253}$/i.test(data.domain)) return;
+        const url = new URL(window.location);
+        url.searchParams.set('domain', data.domain);
+        window.history.replaceState(window.history.state, '', url.toString());
+    });
+
     const showToolBySlug = (slug) => {
         const navItem = Array.from(navItems).find(n => n.getAttribute('data-slug') === slug);
         if (!navItem || navItem.getAttribute('target') === '_blank') return false;
