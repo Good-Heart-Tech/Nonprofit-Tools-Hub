@@ -18,11 +18,14 @@ This app was developed and hosted by [Good Heart Tech](https://goodhearttech.org
   - Text Manipulator for text editing and manipulation
   - Wallpaper Generator
 
-- **Performance & Analysis**
-  - Domain Health Analyzer
+- **Website & Domain Health** (three tools meant to be used together)
+  - Website Check: start here for security, certificate, domain renewal, and platform
+  - Domain Analyzer: deeper email and DNS checks (SPF, DKIM, DMARC)
+  - Broken Link Checker: crawls every page for dead links
+  - All three accept `?domain=`, and the hub carries the domain between them (`/?tool=webcheck&domain=example.org`)
+
+- **Internet Connection**
   - Internet Speed Test
-  - Website Security & Performance Check
-  - Broken Link Checker
 
 - **Security & Compliance**
   - Password Generator

@@ -15,11 +15,14 @@
 - Wallpaper Generator: https://wallpaper.nonprofittools.org/
 - Snippet Sharing: https://snip.nonprofittools.org/
 
-## Tools (performance & analysis)
+## Tools (website & domain health)
+These three work together. Each checks a different part of a nonprofit's web presence, and each accepts ?domain=example.org (in the hub: https://nonprofittools.org/?tool=webcheck&domain=example.org).
+- Website Check (start here: security, certificate, HTTPS, domain renewal, platform and hosting): https://webcheck.nonprofittools.org/
+- Domain Analyzer (deeper email and DNS: SPF, DKIM, DMARC, MTA-STS, DNSSEC, all public records): https://dnschecking.org/
+- Broken Link Checker (crawls every page for dead links): https://links.nonprofittools.org/
+
+## Tools (internet connection)
 - Internet Speed Test: https://speed.goodheart.tech/
-- Website Check: https://webcheck.nonprofittools.org/
-- Broken Link Checker: https://links.nonprofittools.org/
-- Domain Analyzer: https://dnschecking.org/
 
 ## Tools (security & compliance)
 - Password Pusher: https://push.goodheart.tech/

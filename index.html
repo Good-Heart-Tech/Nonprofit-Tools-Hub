@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nonprofit Web Tools</title>
-    <meta name="description" content="Free nonprofit tech tools: media converter, OCR, PDF editor, QR codes, broken link checker, password generator, policy generator, and more. Built by Good Heart Tech for nonprofits.">
+    <meta name="description" content="Free nonprofit tech tools: website, domain, and broken link checks, plus media converter, OCR, PDF editor, QR codes, password and policy generators. Built by Good Heart Tech for nonprofits.">
     <link rel="canonical" href="https://nonprofittools.org/">
     <script type="application/ld+json">
     {
@@ -12,7 +12,7 @@
       "@type": "WebApplication",
       "name": "Nonprofit Web Tools",
       "url": "https://nonprofittools.org/",
-      "description": "Free web-based tools for nonprofits: PDF, QR codes, DNS checks, broken link checks, password tools, and more.",
+      "description": "Free web-based tools for nonprofits: website, domain, and broken link checks, PDF, QR codes, password tools, and more.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Web",
       "isAccessibleForFree": true,
@@ -26,13 +26,13 @@
     }
     </script>
     <meta property="og:title" content="Nonprofit Web Tools">
-    <meta property="og:description" content="Free nonprofit tech tools: media converter, OCR, PDF editor, QR codes, broken link checker, password generator, policy generator, and more. Built by Good Heart Tech for nonprofits.">
+    <meta property="og:description" content="Free nonprofit tech tools: website, domain, and broken link checks, plus media converter, OCR, PDF editor, QR codes, password and policy generators. Built by Good Heart Tech for nonprofits.">
     <meta property="og:url" content="https://nonprofittools.org/">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://nonprofittools.org/assets/og-card.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Nonprofit Web Tools">
-    <meta name="twitter:description" content="Free nonprofit tech tools: media converter, OCR, PDF editor, QR codes, broken link checker, password generator, policy generator, and more. Built by Good Heart Tech for nonprofits.">
+    <meta name="twitter:description" content="Free nonprofit tech tools: website, domain, and broken link checks, plus media converter, OCR, PDF editor, QR codes, password and policy generators. Built by Good Heart Tech for nonprofits.">
     <meta name="twitter:image" content="https://nonprofittools.org/assets/og-card.png">
     <link rel="icon" href="assets/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -772,22 +772,24 @@
                 <span data-tooltip="Quickly share text with others.">Snippet Sharing</span>
             </a>
 
-            <div class="nav-category">Performance & Analysis</div>
-            <a href="https://speed.goodheart.tech/" class="nav-item" data-url="https://speed.goodheart.tech/" data-label="Internet Speed Test" data-slug="speed">
-                <svg class="icon" aria-hidden="true"><use href="#i-speed"/></svg>
-                <span data-tooltip="Check your internet connection speed and performance">Internet Speed Test</span>
-            </a>
+            <div class="nav-category">Website & Domain Health</div>
             <a href="https://webcheck.nonprofittools.org/" class="nav-item" data-url="https://webcheck.nonprofittools.org/" data-label="Website Check" data-slug="webcheck">
                 <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                <span data-tooltip="Analyze website security, performance, and technical metrics">Website Check</span>
-            </a>
-            <a href="https://links.nonprofittools.org/" class="nav-item" data-url="https://links.nonprofittools.org/" data-label="Broken Link Checker" data-slug="links">
-                <svg class="icon" aria-hidden="true"><use href="#i-unlink"/></svg>
-                <span data-tooltip="Scan your website for broken links so visitors never hit a dead end">Broken Link Checker</span>
+                <span data-tooltip="Start here: checks your website's security, certificate, domain renewal, and platform">Website Check</span>
             </a>
             <a href="https://dnschecking.org/" class="nav-item" data-url="https://dnschecking.org" data-label="Domain Analyzer" data-slug="dns">
                 <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
-                <span data-tooltip="Analyze domain security, deliverability, and DNS health">Domain Analyzer</span>
+                <span data-tooltip="Goes deeper on email and DNS: SPF, DKIM, DMARC, and every public record">Domain Analyzer</span>
+            </a>
+            <a href="https://links.nonprofittools.org/" class="nav-item" data-url="https://links.nonprofittools.org/" data-label="Broken Link Checker" data-slug="links">
+                <svg class="icon" aria-hidden="true"><use href="#i-unlink"/></svg>
+                <span data-tooltip="Crawls every page of your site to find links that lead nowhere">Broken Link Checker</span>
+            </a>
+
+            <div class="nav-category">Internet Connection</div>
+            <a href="https://speed.goodheart.tech/" class="nav-item" data-url="https://speed.goodheart.tech/" data-label="Internet Speed Test" data-slug="speed">
+                <svg class="icon" aria-hidden="true"><use href="#i-speed"/></svg>
+                <span data-tooltip="Check your internet connection speed and performance">Internet Speed Test</span>
             </a>
 
             <div class="nav-category">Security & Compliance</div>
@@ -859,6 +861,16 @@
                     <a href="https://learn.goodhearttech.org/" target="_blank" rel="noopener noreferrer">
                         Launch Nonprofit Tech Navigator<svg class="icon icon-ext" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span>
                     </a>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <span class="icon-well"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+                <div class="content">
+                    <strong>Checking your website?</strong> Use these three together. Each one looks at a different part:
+                    <a class="tool-link" href="/?tool=webcheck">Website Check</a> for security and setup,
+                    <a class="tool-link" href="/?tool=dns">Domain Analyzer</a> for email and DNS, and
+                    <a class="tool-link" href="/?tool=links">Broken Link Checker</a> for dead links. Your domain carries over when you switch between them.
                 </div>
             </div>
 
